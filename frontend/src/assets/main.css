@@ -1,0 +1,229 @@
+:root {
+  color-scheme: dark;
+
+  /* Surface scale */
+  --bg-canvas: #000000;
+  --bg-rail: #090909;
+  --bg-surface: #111111;
+  --bg-control: #161616;
+  --bg-control-hover: #1f1f1f;
+  --bg-row-selected: hsl(220 50% 60% / 0.11);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-control: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Text */
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a1;
+  --text-muted: #666666;
+
+  /* Semantic accents */
+  --accent-blue: hsl(220 50% 60%);
+  --accent-blue-solid: hsl(220 50% 50%);
+  --accent-blue-solid-hover: hsl(220 50% 56%);
+  --accent-blue-bg: hsl(220 50% 60% / 0.14);
+  --accent-blue-bg-hover: hsl(220 50% 60% / 0.24);
+  --accent-blue-border: hsl(220 50% 60% / 0.45);
+  --progress-blue-fill: hsl(220 50% 60% / 0.24);
+
+  --accent-red: hsl(360 50% 60%);
+  --accent-red-bg: hsl(360 50% 60% / 0.16);
+  --accent-red-bg-hover: hsl(360 50% 60% / 0.26);
+  --accent-red-border: hsl(360 50% 60% / 0.46);
+  --progress-red-fill: hsl(360 50% 60% / 0.22);
+
+  --accent-green: hsl(120 50% 60%);
+  --accent-green-bg: hsl(120 50% 60% / 0.14);
+  --accent-green-bg-hover: hsl(120 50% 60% / 0.24);
+  --accent-green-border: hsl(120 50% 60% / 0.42);
+  --progress-green-fill: hsl(120 50% 60% / 0.19);
+
+  --accent-yellow: hsl(60 50% 60%);
+  --accent-yellow-bg: hsl(60 50% 60% / 0.13);
+  --accent-yellow-bg-hover: hsl(60 50% 60% / 0.2);
+  --accent-yellow-border: hsl(60 50% 60% / 0.42);
+  --progress-yellow-fill: hsl(60 50% 60% / 0.15);
+
+  --radius: 6px;
+  --ctrl-height: 32px;
+  --ctrl-height-sm: 28px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+img,
+svg,
+video,
+canvas,
+audio {
+  display: block;
+  vertical-align: middle;
+}
+
+::selection {
+  background-color: hsl(220 50% 60% / 0.34);
+  color: var(--text-primary);
+}
+
+input,
+textarea {
+  caret-color: var(--accent-blue);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent-blue);
+  outline-offset: 1px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220 50% 60% / 0.45);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.oled-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--accent-blue) 0%,
+    var(--accent-blue) var(--slider-pct, 0%),
+    rgba(255, 255, 255, 0.14) var(--slider-pct, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.oled-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.oled-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--text-primary);
+  border: 1.5px solid var(--accent-blue);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.oled-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: var(--accent-blue);
+}
+
+.oled-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--text-primary);
+  border: 1.5px solid var(--accent-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

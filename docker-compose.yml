@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: stt_backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8085:8085"
+    environment:
+      - DATABASE_PATH=/data/db/workstation.sqlite3
+      - MEDIA_CACHE_DIR=/data/media
+      - GOOGLE_OAUTH_LOOPBACK_PORT=8085
+      - GOOGLE_OAUTH_REDIRECT_URI=http://localhost:8085/
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY:-dev-local-fernet-key-seed-32bytes!}
+    volumes:
+      - stt_data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: stt_frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  stt_data:
+    name: stt_data
+    driver: local

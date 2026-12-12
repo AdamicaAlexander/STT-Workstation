@@ -1,0 +1,10 @@
+.git
+.gitignore
+*.md
+.env
+.env.*
+data
+frontend
+__pycache__
+*.py[cod]
+.pytest_cache
